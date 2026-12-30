@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Idea Maker</title>
+
+  <style>
+    /* Poora page */
+    body {
+      margin: 0;
+      padding: 48px 20px;
+      font-family: Arial, sans-serif;
+      background: #fff7ed;
+      color: #1f2937;
+    }
+
+    /* Beech ka hissa */
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Topic box aur button ki line */
+    .search-row {
+      display: flex;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    /* Topic likhne ka box */
+    .topic-input {
+      width: 420px;
+      padding: 14px;
+      font-size: 16px;
+      border: 2px solid #d1d5db;
+      border-radius: 10px;
+    }
+
+    /* Idea button */
+    .idea-button {
+      padding: 14px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #d4d2cf;
+      color: #140505;
+      cursor: pointer;
+    }
+
+    /* Har idea ka card */
+    .idea-card {
+      padding: 18px;
+      margin-bottom: 12px;
+      background: white;
+      border-radius: 10px;
+      border-left: 6px solid #f97316;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>Video Idea Maker</h1>
+    <p>Apna topic likho aur 3 video ideas pao.</p>
+
+    <div class="search-row">
+      <input class="topic-input" id="topic" aria-label="Video ka topic" placeholder="Jaise: chai, travel, study">
+      <button class="idea-button" id="ideaButton">Idea do</button>
+    </div>
+
+    <div id="ideas"></div>
+  </div>
+
+  <!-- Is ticket mein neeche ka code badalne ki zaroorat nahi hai -->
+  <script>
+    const topicBox = document.getElementById("topic");
+    const ideasBox = document.getElementById("ideas");
+
+    document.getElementById("ideaButton").addEventListener("click", function () {
+      const topic = topicBox.value.trim() || "chai";
+      const ideas = [
+        topic + " ke baare mein 3 baatein jo koi nahi batata",
+        "Maine 7 din " + topic + " try kiya, phir yeh hua",
+        topic + ": beginners ki sabse badi galti"
+      ];
+
+      ideasBox.innerHTML = "";
+      ideas.forEach(function (idea) {
+        const card = document.createElement("div");
+        card.className = "idea-card";
+        card.textContent = idea;
+        ideasBox.appendChild(card);
+      });
+    });
+  </script>
+</body>
+</html>
