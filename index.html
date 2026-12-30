@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -56,8 +57,19 @@
       border-radius: 10px;
       border-left: 6px solid #f97316;
     }
+
+    @media (max-width: 600px) {
+      .search-row {
+        flex-direction: column;
+      }
+
+      .topic-input {
+        width: auto;
+      }
+    }
   </style>
 </head>
+
 <body>
   <div class="page">
     <h1>Video Idea Maker</h1>
@@ -94,4 +106,5 @@
     });
   </script>
 </body>
+
 </html>
